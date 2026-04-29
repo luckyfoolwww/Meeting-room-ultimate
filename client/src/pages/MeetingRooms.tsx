@@ -243,8 +243,8 @@ const MeetingRooms: React.FC = () => {
         }
       >
         <Space direction="vertical" style={{ width: '100%', marginBottom: 16 }}>
-          <Row gutter={16} align="middle">
-            <Col span={6}>
+          <Row gutter={[16, 16]} align="middle">
+            <Col xs={24} sm={12} md={6}>
               <Input
                 placeholder="搜索会议室名称、位置..."
                 prefix={<SearchOutlined />}
@@ -254,7 +254,7 @@ const MeetingRooms: React.FC = () => {
                 size="large"
               />
             </Col>
-            <Col span={4}>
+            <Col xs={12} sm={6} md={4}>
               <Select
                 placeholder="状态筛选"
                 style={{ width: '100%' }}
@@ -268,7 +268,7 @@ const MeetingRooms: React.FC = () => {
                 <Option value="unavailable">不可用</Option>
               </Select>
             </Col>
-            <Col span={4}>
+            <Col xs={12} sm={6} md={4}>
               <InputNumber
                 placeholder="最小容量"
                 style={{ width: '100%' }}
@@ -278,7 +278,7 @@ const MeetingRooms: React.FC = () => {
                 size="large"
               />
             </Col>
-            <Col span={4} style={{ textAlign: 'right' }}>
+            <Col xs={24} sm={24} md={10} style={{ textAlign: 'right' }}>
               <Button.Group>
                 <Button
                   type={viewMode === 'card' ? 'primary' : 'default'}
@@ -463,7 +463,7 @@ const MeetingRooms: React.FC = () => {
         open={modalVisible}
         onCancel={() => setModalVisible(false)}
         onOk={() => form.submit()}
-        width={600}
+        width={window.innerWidth < 768 ? '95%' : 600}
       >
         <Form
           form={form}

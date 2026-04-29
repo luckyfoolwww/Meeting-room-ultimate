@@ -1,5 +1,5 @@
 {
-  "name": "huiyi-meeting-system",
+  "name": "Intelligent Conference Room Reservation and Management System-system",
   "version": "1.0.0",
   "description": "智能化会议厅预约与管理系统",
   "main": "server/index.js",
@@ -20,5 +20,8 @@
   "license": "MIT",
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "recharts": "^3.8.1"
   }
 }

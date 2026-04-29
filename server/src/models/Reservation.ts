@@ -43,6 +43,11 @@ export class Reservation extends Model<ReservationAttributes, ReservationCreatio
   public approvedAt?: Date;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
+
+  // 关联属性
+  public user?: User;
+  public approver?: User;
+  public meetingRoom?: MeetingRoom;
 }
 
 Reservation.init(

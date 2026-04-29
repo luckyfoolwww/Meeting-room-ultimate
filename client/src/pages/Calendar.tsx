@@ -222,19 +222,28 @@ const Calendar: React.FC = () => {
 
     return (
       <div>
-        <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <Space>
-            <Button onClick={() => setSelectedDate(selectedDate.subtract(1, 'day'))}>
+        <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+          <Space size={window.innerWidth < 768 ? 'small' : 'middle'}>
+            <Button 
+              onClick={() => setSelectedDate(selectedDate.subtract(1, 'day'))}
+              size={window.innerWidth < 768 ? 'small' : 'middle'}
+            >
               前一天
             </Button>
-            <Button onClick={() => setSelectedDate(dayjs())}>
+            <Button 
+              onClick={() => setSelectedDate(dayjs())}
+              size={window.innerWidth < 768 ? 'small' : 'middle'}
+            >
               今天
             </Button>
-            <Button onClick={() => setSelectedDate(selectedDate.add(1, 'day'))}>
+            <Button 
+              onClick={() => setSelectedDate(selectedDate.add(1, 'day'))}
+              size={window.innerWidth < 768 ? 'small' : 'middle'}
+            >
               后一天
             </Button>
           </Space>
-          <div style={{ fontSize: 16, fontWeight: 'bold' }}>
+          <div style={{ fontSize: window.innerWidth < 768 ? 14 : 16, fontWeight: 'bold' }}>
             {selectedDate.format('YYYY年MM月DD日 dddd')}
           </div>
         </div>
@@ -372,14 +381,17 @@ const Calendar: React.FC = () => {
     <div>
       <Card
         title={
-          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
-            <CalendarOutlined />
-            <span>预约日历（所有会议室）</span>
-            <Button.Group style={{ marginLeft: 'auto' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap', justifyContent: 'space-between' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <CalendarOutlined />
+              <span style={{ fontSize: window.innerWidth < 768 ? 14 : 16 }}>预约日历（所有会议室）</span>
+            </div>
+            <Button.Group>
               <Button
                 type={viewMode === 'calendar' ? 'primary' : 'default'}
                 icon={<CalendarOutlined />}
                 onClick={() => setViewMode('calendar')}
+                size={window.innerWidth < 768 ? 'small' : 'middle'}
               >
                 日历视图
               </Button>
@@ -387,6 +399,7 @@ const Calendar: React.FC = () => {
                 type={viewMode === 'timeline' ? 'primary' : 'default'}
                 icon={<ClockCircleOutlined />}
                 onClick={() => setViewMode('timeline')}
+                size={window.innerWidth < 768 ? 'small' : 'middle'}
               >
                 时间轴视图
               </Button>
@@ -401,25 +414,28 @@ const Calendar: React.FC = () => {
               dateCellRender={dateCellRender}
               headerRender={({ value, type, onChange, onTypeChange }) => {
                 return (
-                  <div style={{ padding: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div>
+                  <div style={{ padding: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
                       <Button
                         onClick={() => onChange(value.subtract(1, 'month'))}
-                        style={{ marginRight: 8 }}
+                        size={window.innerWidth < 768 ? 'small' : 'middle'}
                       >
                         上个月
                       </Button>
-                      <span style={{ margin: '0 16px', fontSize: 16, fontWeight: 'bold' }}>
+                      <span style={{ margin: '0 8px', fontSize: window.innerWidth < 768 ? 14 : 16, fontWeight: 'bold' }}>
                         {value.format('YYYY年MM月')}
                       </span>
                       <Button
                         onClick={() => onChange(value.add(1, 'month'))}
-                        style={{ marginLeft: 8 }}
+                        size={window.innerWidth < 768 ? 'small' : 'middle'}
                       >
                         下个月
                       </Button>
                     </div>
-                    <Button onClick={() => onChange(dayjs())}>
+                    <Button 
+                      onClick={() => onChange(dayjs())}
+                      size={window.innerWidth < 768 ? 'small' : 'middle'}
+                    >
                       今天
                     </Button>
                   </div>
@@ -441,7 +457,7 @@ const Calendar: React.FC = () => {
         open={modalVisible}
         onCancel={() => setModalVisible(false)}
         footer={null}
-        width={700}
+        width={window.innerWidth < 768 ? '95%' : 700}
       >
         {dateReservations.length > 0 ? (
           <List

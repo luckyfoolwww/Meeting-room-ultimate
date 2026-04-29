@@ -8,6 +8,8 @@ import MeetingRooms from './pages/MeetingRooms';
 import Reservations from './pages/Reservations';
 import Calendar from './pages/Calendar';
 import Profile from './pages/Profile';
+import Dashboard from './pages/Dashboard';
+import AnalysisReport from './pages/AnalysisReport';
 
 const App: React.FC = () => {
   return (
@@ -23,10 +25,12 @@ const App: React.FC = () => {
               </PrivateRoute>
             }
           >
-            <Route index element={<Navigate to="/meeting-rooms" replace />} />
+            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
             <Route path="meeting-rooms" element={<MeetingRooms />} />
             <Route path="reservations" element={<Reservations />} />
             <Route path="calendar" element={<Calendar />} />
+            <Route path="analysis-report" element={<AnalysisReport />} />
             <Route path="profile" element={<Profile />} />
           </Route>
         </Routes>

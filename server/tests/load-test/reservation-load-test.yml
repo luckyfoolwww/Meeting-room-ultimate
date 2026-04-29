@@ -1,0 +1,57 @@
+
+# 会议预约系统并发测试配置
+config:
+  target: "http://192.168.1.3:3001"
+  phases:
+    # 预热阶段：10个虚拟用户，持续30秒
+    - duration: 30
+      arrivalRate: 10
+      name: "Warm up"
+    # 正常负载：50个虚拟用户，持续60秒
+    - duration: 60
+      arrivalRate: 50
+      name: "Normal load"
+    # 峰值负载：100个虚拟用户，持续30秒
+    - duration: 30
+      arrivalRate: 100
+      name: "Peak load"
+    # 稳定负载：20个虚拟用户，持续60秒
+    - duration: 60
+      arrivalRate: 20
+      name: "Cool down"
+  # 默认请求头
+  defaults:
+    headers:
+      Content-Type: "application/json"
+
+# 测试场景
+scenarios:
+  - name: "会议室预约流程"
+    flow:
+      # 登录获取令牌
+      - post:
+          url: "/api/auth/login"
+          json:
+            username: "admin123"
+            password: "123456"
+          capture:
+            json: "$.token"
+            as: "authToken"
+
+      # 获取会议室列表
+      - get:
+          url: "/api/meeting-rooms"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+
+      # 创建预约（使用随机会议室ID和时间段）
+      - post:
+          url: "/api/reservations"
+          headers:
+            Authorization: "Bearer {{ authToken }}"
+          json:
+            meetingRoomId: "{{ $randomNumber(1, 7) }}"
+            title: "并发测试会议"
+            description: "这是并发测试创建的预约"
+            startTime: "{{ $timestamp('1h') }}"
+            endTime: "{{ $timestamp('2h') }}"

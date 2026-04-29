@@ -6,12 +6,13 @@ import meetingRoomRoutes from './routes/meetingRoom';
 import reservationRoutes from './routes/reservation';
 import userRoutes from './routes/user';
 import authRoutes from './routes/auth';
+import statisticsRoutes from './routes/statistics';
 import { seedData } from './database/seed';
 
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = Number(process.env.PORT) || 3001;
 
 // 中间件
 app.use(cors());
@@ -23,6 +24,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/meeting-rooms', meetingRoomRoutes);
 app.use('/api/reservations', reservationRoutes);
+app.use('/api/statistics', statisticsRoutes);
 
 // 健康检查
 app.get('/api/health', (req, res) => {
@@ -53,8 +55,9 @@ sequelize.authenticate()
     return seedData();
   })
   .then(() => {
-    app.listen(PORT, () => {
-      console.log(`服务器运行在 http://localhost:${PORT}`);
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`服务器运行在 http://0.0.0.0:${PORT}`);
+      console.log(`局域网访问地址: http://<您的电脑IP>:${PORT}`);
     });
   })
   .catch((error) => {

@@ -18,6 +18,7 @@ interface AuthContextType {
   login: (username: string, password: string) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
   logout: () => void;
+  resetPassword: (username: string, newPassword: string) => Promise<void>;
   loading: boolean;
 }
 
@@ -114,8 +115,19 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     message.info('已退出登录');
   };
 
+  const resetPassword = async (username: string, newPassword: string) => {
+    try {
+      await axios.post('/api/auth/reset-password', { username, newPassword });
+      message.success('密码重置成功，请使用新密码登录');
+    } catch (error: any) {
+      const errorMessage = error.response?.data?.message || '重置密码失败，请重试';
+      message.error(errorMessage);
+      throw error;
+    }
+  };
+
   return (
-    <AuthContext.Provider value={{ user, token, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, token, login, register, logout, resetPassword, loading }}>
       {children}
     </AuthContext.Provider>
   );
