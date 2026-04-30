@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Row, Col, DatePicker, Button, Spin, Statistic, Table, Space, message } from 'antd';
-import { 
+import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
-  PieChart, Pie, Cell, LineChart, Line
+  LineChart, Line
 } from 'recharts';
 import { DownloadOutlined, PrinterOutlined } from '@ant-design/icons';
 import axios from 'axios';
@@ -39,8 +39,6 @@ interface ReportData {
   }>;
 }
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82CA9D', '#FFC658'];
-
 const AnalysisReport: React.FC = () => {
   const [loading, setLoading] = useState(false);
   const [reportData, setReportData] = useState<ReportData | null>(null);
@@ -76,28 +74,28 @@ const AnalysisReport: React.FC = () => {
     if (!reportData) return;
 
     // 创建CSV内容
-    let csv = '部门使用统计\n部门,预约次数\n';
+    let csv = "部门预约统计\n部门,预约次数\n";
     reportData.byDepartment.forEach(item => {
       csv += `${item.department},${item.count}\n`;
     });
 
-    csv += '\n会议室使用统计\n会议室,预约次数,平均时长(小时)\n';
+    csv += "\n会议室使用统计\n会议室,预约次数,平均时长(小时)\n";
     reportData.byRoom.forEach(item => {
       csv += `${item.name},${item.count},${item.avgDuration}\n`;
     });
 
-    csv += '\n时段使用统计\n时段,预约次数\n';
+    csv += "\n时段使用统计\n时段,预约次数\n";
     reportData.byHour.forEach(item => {
       csv += `${item.hour},${item.count}\n`;
     });
 
-    csv += '\n星期使用统计\n星期,预约次数\n';
+    csv += "\n星期使用统计\n星期,预约次数\n";
     reportData.byWeekday.forEach(item => {
       csv += `${item.day},${item.count}\n`;
     });
 
     // 下载CSV文件
-    const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = `预约分析报告_${dateRange[0].format('YYYY-MM-DD')}_至_${dateRange[1].format('YYYY-MM-DD')}.csv`;
@@ -168,16 +166,16 @@ const AnalysisReport: React.FC = () => {
             }}
             size={isMobile ? 'small' : 'middle'}
           />
-          <Button 
-            type="primary" 
-            icon={<DownloadOutlined />} 
+          <Button
+            type="primary"
+            icon={<DownloadOutlined />}
             onClick={handleExport}
             size={isMobile ? 'small' : 'middle'}
           >
             导出报告
           </Button>
-          <Button 
-            icon={<PrinterOutlined />} 
+          <Button
+            icon={<PrinterOutlined />}
             onClick={handlePrint}
             size={isMobile ? 'small' : 'middle'}
           >
@@ -231,25 +229,15 @@ const AnalysisReport: React.FC = () => {
       {/* 图表区域 */}
       <Row gutter={[isMobile ? 8 : 16, isMobile ? 8 : 16]} style={{ marginBottom: isMobile ? '16px' : '24px' }}>
         <Col xs={24} md={12}>
-          <Card title="部门使用统计" bodyStyle={{ padding: isMobile ? '12px' : '24px' }}>
+          <Card title="部门预约统计" bodyStyle={{ padding: isMobile ? '12px' : '24px' }}>
             <ResponsiveContainer width="100%" height={isMobile ? 200 : 300}>
-              <PieChart>
-                <Pie
-                  data={reportData.byDepartment}
-                  cx="50%"
-                  cy="50%"
-                  labelLine={false}
-                  label={(entry: any) => `${entry.department} ${(entry.percent * 100).toFixed(0)}%`}
-                  outerRadius={isMobile ? 60 : 80}
-                  fill="#8884d8"
-                  dataKey="count"
-                >
-                  {reportData.byDepartment.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                  ))}
-                </Pie>
+              <BarChart data={reportData.byDepartment}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="department" tick={{ fontSize: isMobile ? 10 : 12 }} />
+                <YAxis tick={{ fontSize: isMobile ? 10 : 12 }} />
                 <Tooltip />
-              </PieChart>
+                <Bar dataKey="count" fill="#8884d8" />
+              </BarChart>
             </ResponsiveContainer>
           </Card>
         </Col>
@@ -299,20 +287,22 @@ const AnalysisReport: React.FC = () => {
       </Row>
 
       {/* 表格区域 */}
-      <Row gutter={[isMobile ? 8 : 16, isMobile ? 8 : 16]}>
-        <Col xs={24} md={12}>
-          <Card title="部门使用详情" bodyStyle={{ padding: isMobile ? '12px' : '24px' }}>
+      <Row gutter={[isMobile ? 8 : 16, isMobile ? 8 : 16]} style={{ marginBottom: isMobile ? '16px' : '24px' }}>
+        <Col xs={24}>
+          <Card title="部门预约详情" bodyStyle={{ padding: isMobile ? '12px' : '24px' }}>
             <Table
               columns={departmentColumns}
               dataSource={reportData.byDepartment}
               rowKey="department"
               pagination={false}
               size={isMobile ? 'small' : 'middle'}
-              scroll={{ x: isMobile ? 300 : undefined }}
+              scroll={{ x: isMobile ? 400 : undefined }}
             />
           </Card>
         </Col>
-        <Col xs={24} md={12}>
+      </Row>
+      <Row gutter={[isMobile ? 8 : 16, isMobile ? 8 : 16]}>
+        <Col xs={24}>
           <Card title="会议室使用详情" bodyStyle={{ padding: isMobile ? '12px' : '24px' }}>
             <Table
               columns={roomColumns}

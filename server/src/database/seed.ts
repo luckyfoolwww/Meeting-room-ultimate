@@ -7,13 +7,26 @@ export async function seedData() {
     const adminCount = await User.count({ where: { role: UserRole.ADMIN } });
     if (adminCount === 0) {
       await User.create({
-        username: 'admin123',
+        username: 'admin',
         email: 'admin@example.com',
         password: '123456',
         name: '系统管理员',
         role: UserRole.ADMIN
       });
-      console.log('已创建默认管理员账户: admin123 / 123456');
+      console.log('已创建默认管理员账户: admin / 123456');
+    }
+
+    // 创建默认管理者账户（如果不存在）
+    const managerCount = await User.count({ where: { role: UserRole.MANAGER } });
+    if (managerCount === 0) {
+      await User.create({
+        username: 'manager',
+        email: 'manager@example.com',
+        password: '123456',
+        name: '系统管理者',
+        role: UserRole.MANAGER
+      });
+      console.log('已创建默认管理者账户: manager / 123456');
     }
 
     // 检查是否存在示例会议室数据（通过检查是否有特定名称的会议室）

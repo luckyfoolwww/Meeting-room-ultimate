@@ -10,7 +10,8 @@ import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   DashboardOutlined,
-  BarChartOutlined
+  BarChartOutlined,
+  TeamOutlined
 } from '@ant-design/icons';
 import { useAuth } from '../contexts/AuthContext';
 import type { MenuProps } from 'antd';
@@ -66,6 +67,11 @@ const Layout: React.FC = () => {
       icon: <BarChartOutlined />,
       label: '分析报告',
     },
+    ...(user?.role === 'admin' || user?.role === 'manager' ? [{
+      key: '/users',
+      icon: <TeamOutlined />,
+      label: '用户管理',
+    }] : []),
   ];
 
   const userMenuItems: MenuProps['items'] = [

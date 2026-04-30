@@ -10,6 +10,7 @@ import Calendar from './pages/Calendar';
 import Profile from './pages/Profile';
 import Dashboard from './pages/Dashboard';
 import AnalysisReport from './pages/AnalysisReport';
+import Users from './pages/Users';
 
 const App: React.FC = () => {
   return (
@@ -31,6 +32,7 @@ const App: React.FC = () => {
             <Route path="reservations" element={<Reservations />} />
             <Route path="calendar" element={<Calendar />} />
             <Route path="analysis-report" element={<AnalysisReport />} />
+            <Route path="users" element={<Users />} />
             <Route path="profile" element={<Profile />} />
           </Route>
         </Routes>

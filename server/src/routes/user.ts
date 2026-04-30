@@ -47,20 +47,37 @@ router.put('/:id', authenticate, async (req: AuthRequest, res) => {
   try {
     const userId = parseInt(req.params.id);
     
-    // 用户只能更新自己的信息，管理员可以更新所有
-    if (req.user!.role !== UserRole.ADMIN && req.user!.id !== userId) {
-      return res.status(403).json({ message: '无权修改该用户信息' });
-    }
+    const targetUser = await User.findByPk(userId);
 
-    const { name, department, phone, email } = req.body;
-    const user = await User.findByPk(userId);
-
-    if (!user) {
+    if (!targetUser) {
       return res.status(404).json({ message: '用户不存在' });
     }
 
-    await user.update({ name, department, phone, email });
-    res.json(user.toJSON());
+    // 用户只能更新自己的信息
+    if (req.user!.id === userId) {
+      const { name, department, phone, email } = req.body;
+      await targetUser.update({ name, department, phone, email });
+      return res.json(targetUser.toJSON());
+    }
+
+    // 管理员可以更新所有用户
+    if (req.user!.role === UserRole.ADMIN) {
+      const { name, department, phone, email, role } = req.body;
+      await targetUser.update({ name, department, phone, email, role });
+      return res.json(targetUser.toJSON());
+    }
+
+    // 管理者不能更新其他管理员或管理者
+    if (req.user!.role === UserRole.MANAGER) {
+      if (targetUser.role === UserRole.ADMIN || targetUser.role === UserRole.MANAGER) {
+        return res.status(403).json({ message: '无权修改该用户信息' });
+      }
+      const { name, department, phone, email } = req.body;
+      await targetUser.update({ name, department, phone, email });
+      return res.json(targetUser.toJSON());
+    }
+
+    return res.status(403).json({ message: '无权修改该用户信息' });
   } catch (error: any) {
     res.status(500).json({ message: error.message || '更新用户信息失败' });
   }
@@ -75,6 +92,14 @@ router.delete('/:id', authenticate, authorize(UserRole.ADMIN), async (req, res) 
     if (!user) {
       return res.status(404).json({ message: '用户不存在' });
     }
+
+    // 先删除该用户的所有预约记录
+    const { Reservation } = await import('../models/Reservation');
+    await Reservation.destroy({
+      where: {
+        userId: userId
+      }
+    });
 
     await user.destroy();
     res.json({ message: '用户已删除' });
